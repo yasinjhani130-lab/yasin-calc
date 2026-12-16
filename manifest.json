@@ -1,6 +1,6 @@
 {
-  "name": "ماشین حساب یاسین",
-  "short_name": "یاسین",
+  "name": "ماشین حساب",
+"short_name": "ماشین حساب",
   "description": "ماشین حساب ساده فارسی",
   "start_url": "./index.html",
   "display": "standalone",

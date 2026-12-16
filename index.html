@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="یاسین">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0f766e">
-<meta name="claude:search" content="ماشین حساب ساده فارسی با نام یاسین. با دکمه خوش‌آمدگویی شروع می‌شود و جمع، تفریق، ضرب، تقسیم و درصد را انجام می‌دهد. طراحی تیره و روشن دارد.">
+<link rel="manifest" href="manifest.json">
 <style>
 :root{--bg:#f4f1ec;--card:#ffffff;--text:#1d1b19;--muted:#7a746c;--key:#ece8e1;--op:#d9e8e4;--accent:#0f766e;--accent-text:#ffffff;--shadow:0 10px 30px rgba(0,0,0,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151413;--card:#201f1d;--text:#f2efea;--muted:#9a948b;--key:#2d2b28;--op:#1f3a37;--accent:#2dd4bf;--accent-text:#0b1f1d;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
@@ -53,10 +53,6 @@ var s="";
     x.textAlign="center";x.textBaseline="middle";x.fillText("ی",90,95);
     var url=c.toDataURL("image/png");
     var a=document.createElement("link");a.rel="apple-touch-icon";a.href=url;document.head.appendChild(a);
-    var m={name:"ماشین حساب یاسین",short_name:"یاسین",display:"standalone",dir:"rtl",lang:"fa",background_color:"#f4f1ec",theme_color:"#0f766e",icons:[{src:url,sizes:"180x180",type:"image/png"}]};
-    var l=document.createElement("link");l.rel="manifest";
-    l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));
-    document.head.appendChild(l);
   }catch(e){}
 })();
 layout.forEach(function(k){
@@ -124,6 +120,7 @@ function calc(str,quiet){
     return String(parseFloat(r.toPrecision(12)));
   }catch(e){return "خطا"}
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>

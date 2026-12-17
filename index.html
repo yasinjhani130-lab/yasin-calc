@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>یاسین</title>
+<title>ماشین حساب</title>
 <meta name="theme-color" content="#0f766e">
 <style>
 :root{--bg:#f4f1ec;--card:#fff;--text:#1d1b19;--muted:#7a746c;--key:#ece8e1;--op:#d9e8e4;--accent:#0f766e;--at:#fff;--line:#ddd7ce;color-scheme:light}
@@ -51,7 +51,7 @@ h3:first-child{border:0;margin:0;padding:0}
 </style>
 </head>
 <body>
-<h1>یاسین</h1>
+<h1>ماشین حساب</h1>
 <p class="sub" id="today">ماشین حساب و ابزارها</p>
 <div class="card on" id="auth">
  <h3 id="atitle">ثبت نام</h3>
@@ -62,7 +62,7 @@ h3:first-child{border:0;margin:0;padding:0}
  <button class="go full" id="abtn">ثبت نام</button>
  <div class="mini" style="margin-top:10px;justify-content:center"><button id="areset">ثبت نام با نام دیگر</button></div>
 </div>
-<button class="welcome" id="welcome" style="display:none">خوش آمدین به ماشین حساب یاسین</button>
+<button class="welcome" id="welcome" style="display:none">خوش آمدین به ماشین حساب</button>
 <div id="app">
 <div class="tabs" id="tabs"></div>
 <div class="card" id="c-calc">
@@ -170,7 +170,6 @@ $("bd").onchange=function(){var p=this.value.split("-");if(p.length<3)return;var
 
 $("qbtn").onclick=function(){var q=$("q").value.trim();if(!q)return;window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank")};
 
-/* ثبت‌نام ساده و بدون crypto */
 var acct=null;try{acct=JSON.parse(localStorage.getItem("yasin_user")||"null")}catch(e){}
 function authMode(){$("atitle").textContent=acct?"ورود":"ثبت نام";$("abtn").textContent=acct?"ورود":"ثبت نام";$("a2").style.display=acct?"none":"";$("areset").parentNode.style.display=acct?"":"none";$("au").value=acct?acct.name:"";$("ap").value="";$("ap2").value="";$("aerr").textContent=""}
 function authDone(){$("auth").style.display="none";$("welcome").style.display="";$("today").textContent="سلام "+acct.name+" · "+new Date().toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long"})}
@@ -185,7 +184,6 @@ $("abtn").onclick=function(){
 $("areset").onclick=function(){localStorage.removeItem("yasin_user");acct=null;authMode()};
 authMode();
 
-/* بازی‌ها */
 var B=[],over=false,L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function tttInit(){B=["","","","","","","","",""];over=false;var g=$("ttt");g.innerHTML="";B.forEach(function(_,i){var b=document.createElement("button");b.onclick=function(){mv(i)};g.appendChild(b)});$("tst").textContent="نوبت توست"}
 function win(p){return L.some(function(l){return l.every(function(i){return B[i]===p})})}

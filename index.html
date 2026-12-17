@@ -76,3 +76,24 @@ function draw(){
  $("expr").textContent=r&&r!=="خطا"?"= "+r:"";
 }
 </script>
+<script>
+var tabs=[["calc","ماشین حساب"],["unit","تبدیل واحد"],["pct","درصد"],["bmi","BMI"]];
+tabs.forEach(function(t){
+ var b=document.createElement("button");
+ b.textContent=t[1];
+ b.dataset.t=t[0];
+ b.onclick=function(){show(t[0])};
+ $("tabs").appendChild(b);
+});
+function show(id){
+ [].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===id)});
+ tabs.forEach(function(t){$("c-"+t[0]).classList.toggle("on",t[0]===id)});
+}
+show("calc");
+$("welcome").onclick=function(){
+ $("app").classList.add("show");
+ this.style.display="none";
+};
+</script>
+</body>
+</html>

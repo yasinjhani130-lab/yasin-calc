@@ -51,3 +51,28 @@ var s="",hist=[];
 var layout=[["C","op"],["⌫","op"],["%","op"],["÷","op"],["7"],["8"],["9"],["×","op"],["4"],["5"],["6"],["−","op"],["1"],["2"],["3"],["+","op"],["0"],["."],["=","eq","span"]];
 layout.forEach(function(k){var b=document.createElement("button");b.textContent=k[0];if(k[1])b.className=k[1];if(k[2])b.style.gridColumn="span 2";b.onclick=function(){press(k[0])};$("keys").appendChild(b)});
 </script>
+<script>
+function press(k){
+ if(k==="C"){s="";draw();return}
+ if(k==="⌫"){s=s.slice(0,-1);draw();return}
+ if(k==="="){
+  if(!s)return;
+  var r=calc(s);
+  if(r!=="خطا"){hist.unshift(s+" = "+r);hist=hist.slice(0,10)}
+  $("expr").textContent=s+" =";
+  $("res").textContent=r;
+  s=r==="خطا"?"":r;
+  return;
+ }
+ if("+−×÷".indexOf(k)>-1){
+  if(s===""&&k!=="−")return;
+  if("+−×÷".indexOf(s.slice(-1))>-1)s=s.slice(0,-1);
+ }
+ s+=k;draw();
+}
+function draw(){
+ $("res").textContent=s||"0";
+ var r=s&&/[+−×÷%^(]/.test(s)?calc(s):"";
+ $("expr").textContent=r&&r!=="خطا"?"= "+r:"";
+}
+</script>

@@ -17,19 +17,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Install dependencies
-        run: npm install
-      - name: Add Android platform
-        run: npx cap add android
-      - name: Sync Capacitor
-        run: npx cap sync
-      - name: Check Java version
-        run: java -version
-      - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+      - run: npm install
+      - run: npx cap add android
+      - run: npx cap sync
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: yasin-calculator-apk

@@ -1,47 +1,3 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>یاسین</title>
-<meta name="theme-color" content="#0f766e">
-<style>
-:root{--bg:#f4f1ec;--card:#fff;--text:#1d1b19;--muted:#7a746c;--key:#ece8e1;--op:#d9e8e4;--accent:#0f766e;--at:#fff;--line:#ddd7ce;--shadow:0 10px 30px rgba(0,0,0,.08);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#151413;--card:#201f1d;--text:#f2efea;--muted:#9a948b;--key:#2d2b28;--op:#1f3a37;--accent:#2dd4bf;--at:#0b1f1d;--line:#3a3733;color-scheme:dark}}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--text);font-family:Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 14px;box-sizing:border-box}
-h1{margin:0;font-size:2rem}
-.sub{color:var(--muted);margin:0;font-size:.85rem}
-.welcome{font:inherit;font-size:1.1rem;font-weight:700;background:var(--accent);color:var(--at);border:0;border-radius:16px;padding:16px 28px;cursor:pointer;margin-top:30px}
-#app{display:none;width:min(400px,100%)}
-#app.show{display:block}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-.tabs button{font:inherit;font-size:.9rem;white-space:nowrap;border:0;border-radius:20px;padding:8px 14px;background:var(--key);color:var(--text);cursor:pointer}
-.tabs button.on{background:var(--accent);color:var(--at)}
-.card{display:none;background:var(--card);border-radius:22px;padding:16px}
-.card.on{display:block}
-label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
-input,select{font:inherit;width:100%;box-sizing:border-box;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-.out{margin-top:12px;font-weight:700;color:var(--accent);min-height:1.4em}
-h3{margin:16px 0 0;font-size:1rem;padding-top:12px;border-top:1px solid var(--line)}
-h3:first-child{border:0;margin:0;padding:0}
-.screen{direction:ltr;text-align:right;background:var(--bg);border-radius:14px;padding:12px 14px;margin-bottom:10px;min-height:76px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.expr{color:var(--muted);font-size:.95rem;min-height:1.3em}
-.res{font-size:2rem;font-weight:700}
-.keys{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.keys button,.sci button{font:inherit;font-size:1.2rem;border:0;border-radius:13px;padding:14px 0;background:var(--key);color:var(--text);cursor:pointer}
-.keys .op,.sci button{background:var(--op);color:var(--accent)}
-.keys .eq{background:var(--accent);color:var(--at)}
-.sci{direction:ltr;display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
-.sci.show{display:grid}
-.sci button{font-size:1rem;padding:10px 0}
-.mini{display:flex;gap:8px;margin-bottom:10px}
-.mini button{font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:none;color:var(--muted)}
-.hist{direction:ltr;margin-top:12px;font-size:.9rem;color:var(--muted)}
-.hist div{padding:5px 0;border-top:1px solid var(--line);cursor:pointer;text-align:right}
-</style>
-</head>
 <body>
 <h1>یاسین</h1>
 <p class="sub" id="today">ماشین حساب و ابزارها</p>
@@ -62,26 +18,4 @@ h3:first-child{border:0;margin:0;padding:0}
  <label>مقدار</label><input id="uval" type="number" inputmode="decimal" value="1">
  <div class="row"><div><label>از</label><select id="ufrom"></select></div><div><label>به</label><select id="uto"></select></div></div>
  <div class="out" id="uout"></div>
-</div>
-
-<div class="card" id="c-pct">
- <div id="p1"><h3>چند درصدِ یک عدد</h3><div class="row"><div><label>درصد</label><input type="number" inputmode="decimal"></div><div><label>از عدد</label><input type="number" inputmode="decimal"></div></div><div class="out"></div></div>
- <div id="p2"><h3>قیمت با تخفیف</h3><div class="row"><div><label>قیمت</label><input type="number" inputmode="decimal"></div><div><label>تخفیف ٪</label><input type="number" inputmode="decimal"></div></div><div class="out"></div></div>
- <div id="p3"><h3>درصد تغییر</h3><div class="row"><div><label>از</label><input type="number" inputmode="decimal"></div><div><label>به</label><input type="number" inputmode="decimal"></div></div><div class="out"></div></div>
-</div>
-
-<div class="card" id="c-split">
- <h3>تقسیم هزینه</h3>
- <div id="sp"><label>مبلغ کل</label><input type="number" inputmode="decimal"><div class="row"><div><label>تعداد نفرات</label><input type="number" inputmode="numeric" value="2"></div><div><label>انعام ٪</label><input type="number" inputmode="decimal" value="0"></div></div><div class="out"></div></div>
-</div>
-
-<div class="card" id="c-bmi">
- <h3>شاخص توده بدنی</h3>
- <div id="bm"><div class="row"><div><label>وزن (کیلوگرم)</label><input type="number" inputmode="decimal"></div><div><label>قد (سانتی‌متر)</label><input type="number" inputmode="decimal"></div></div><div class="out"></div></div>
-</div>
-
-<div class="card" id="c-age">
- <h3>سن و تاریخ تولد شمسی</h3>
- <label>تاریخ تولد</label><input type="date" id="bd"><div class="out" id="ageOut"></div>
-</div>
 </div>

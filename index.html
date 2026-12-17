@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ماشین حساب</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f766e">
 <style>
 :root{--bg:#f4f1ec;--card:#fff;--text:#1d1b19;--muted:#7a746c;--key:#ece8e1;--op:#d9e8e4;--accent:#0f766e;--at:#fff;--line:#ddd7ce;color-scheme:light}
@@ -115,13 +116,18 @@ h3:first-child{border:0;margin:0;padding:0}
  <div class="out" id="gout"></div>
  <div class="mini"><button id="gnew">بازی جدید</button></div>
 </div>
+<div class="card" id="c-pwa">
+ <h3>ساخت APK</h3>
+ <p>برای ساخت APK از سایت PWABuilder استفاده کن:</p>
+ <a href="https://www.pwabuilder.com" target="_blank" class="go" style="display:inline-block;padding:12px 20px;text-decoration:none;border-radius:12px">رفتن به PWABuilder</a>
+</div>
 </div>
 <script>
 var $=function(i){return document.getElementById(i)};
 $("today").textContent=new Date().toLocaleDateString("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 $("welcome").onclick=function(){$("app").classList.add("show");this.style.display="none"};
 
-var tabs=[["calc","ماشین حساب"],["google","گوگل"],["unit","تبدیل واحد"],["pct","درصد"],["split","تقسیم هزینه"],["bmi","BMI"],["age","سن"]];
+var tabs=[["calc","ماشین حساب"],["google","گوگل"],["unit","تبدیل واحد"],["pct","درصد"],["split","تقسیم هزینه"],["bmi","BMI"],["age","سن"],["pwa","PWABuilder"]];
 tabs.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.t=t[0];b.onclick=function(){show(t[0])};$("tabs").appendChild(b)});
 function show(id){[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===id)});tabs.forEach(function(t){$("c-"+t[0]).classList.toggle("on",t[0]===id)})}
 show("calc");

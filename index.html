@@ -40,3 +40,14 @@
  <label>تاریخ تولد</label><input type="date" id="bd"><div class="out" id="ageOut"></div>
 </div>
 </div>
+<script>
+var $=function(i){return document.getElementById(i)};
+$("welcome").onclick=function(){$("app").classList.add("show");this.style.display="none"};
+var tabs=[["calc","ماشین حساب"],["unit","تبدیل واحد"],["pct","درصد و تخفیف"],["split","تقسیم هزینه"],["bmi","BMI"],["age","سن و تاریخ"]];
+tabs.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.t=t[0];b.onclick=function(){show(t[0])};$("tabs").appendChild(b)});
+function show(id){[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===id)});tabs.forEach(function(t){$("c-"+t[0]).classList.toggle("on",t[0]===id)})}
+show("calc");
+var s="",hist=[];
+var layout=[["C","op"],["⌫","op"],["%","op"],["÷","op"],["7"],["8"],["9"],["×","op"],["4"],["5"],["6"],["−","op"],["1"],["2"],["3"],["+","op"],["0"],["."],["=","eq","span"]];
+layout.forEach(function(k){var b=document.createElement("button");b.textContent=k[0];if(k[1])b.className=k[1];if(k[2])b.style.gridColumn="span 2";b.onclick=function(){press(k[0])};$("keys").appendChild(b)});
+</script>
